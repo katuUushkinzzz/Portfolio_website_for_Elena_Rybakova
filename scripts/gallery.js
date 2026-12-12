@@ -54,3 +54,15 @@ function setupGallery(gallery) {
 }
 
 document.querySelectorAll('.project-gallery').forEach(setupGallery);
+
+const mobilePortfolio = window.matchMedia('(max-width: 680px)');
+const projectDescriptions = document.querySelectorAll('.project > details');
+
+function setProjectDescriptionDefaults() {
+  projectDescriptions.forEach((description) => {
+    description.open = !mobilePortfolio.matches;
+  });
+}
+
+setProjectDescriptionDefaults();
+mobilePortfolio.addEventListener('change', setProjectDescriptionDefaults);
