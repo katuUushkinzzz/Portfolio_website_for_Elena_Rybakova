@@ -12,7 +12,7 @@ start .\index.html
 
 - `index.html` — тексты, контакты, порядок разделов и фотографии в галереях.
 - `styles/site.css` — цвета, размеры и раскладка для разных экранов.
-- `scripts/gallery.js` — переключение кадров и подсветка активной точки.
+- `scripts/gallery.js` — переключение кадров стрелками и кликом по фотографии.
 - `scripts/mobile-menu.js` — закрытие мобильного меню после перехода или нажатия Escape.
 - `assets/shared/` — фон первого экрана, портрет, монограмма и значок меню.
 - `assets/fonts/` — Manrope, [UNCAGE](https://www.behance.net/gallery/205832663/UNCAGE-Free-variable-font) Владимира Клёнова и [NAMU 1990](https://www.behance.net/gallery/85172675/NAMU-typefaces) Дмитра Растворцева. Лицензия NAMU указана в `NAMU-LICENSE.txt`.
