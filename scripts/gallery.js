@@ -2,38 +2,49 @@ function setupGallery(gallery) {
   const track = gallery.querySelector('.gallery-track');
   const controls = gallery.querySelector('.gallery-dots');
   const slideCount = track.children.length;
+  const dotCount = Math.min(5, slideCount);
 
   function getCurrentSlide() {
     const slide = Math.round(track.scrollLeft / track.clientWidth);
     return Math.max(0, Math.min(slide, slideCount - 1));
   }
 
-  function highlightCurrentDot() {
+  function getFirstDotSlide(currentSlide) {
+    const centeredStart = currentSlide - Math.floor(dotCount / 2);
+    return Math.max(0, Math.min(centeredStart, slideCount - dotCount));
+  }
+
+  function updateDots() {
     const currentSlide = getCurrentSlide();
+    const firstSlide = getFirstDotSlide(currentSlide);
 
     dots.forEach((dot, index) => {
-      dot.setAttribute('aria-current', String(index === currentSlide));
+      const slide = firstSlide + index;
+      dot.setAttribute('aria-label', `Кадр ${slide + 1} из ${slideCount}`);
+      dot.setAttribute('aria-current', String(slide === currentSlide));
     });
   }
 
   function goToSlide(index) {
     const slide = Math.max(0, Math.min(index, slideCount - 1));
     track.scrollTo({ left: slide * track.clientWidth, behavior: 'instant' });
-    highlightCurrentDot();
+    updateDots();
   }
 
-  const dots = Array.from({ length: slideCount }, (_, index) => {
+  const dots = Array.from({ length: dotCount }, (_, index) => {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'gallery-dot';
-    dot.setAttribute('aria-label', `Кадр ${index + 1} из ${slideCount}`);
-    dot.addEventListener('click', () => goToSlide(index));
+    dot.addEventListener('click', () => {
+      const firstSlide = getFirstDotSlide(getCurrentSlide());
+      goToSlide(firstSlide + index);
+    });
     controls.append(dot);
     return dot;
   });
 
   // При свайпе браузер прокручивает фотографии сам. Обновляем активную точку.
-  track.addEventListener('scroll', highlightCurrentDot, { passive: true });
+  track.addEventListener('scroll', updateDots, { passive: true });
 
   track.addEventListener('click', (event) => {
     if (event.button !== 0 || !event.target.matches('.project-image')) return;
@@ -50,7 +61,7 @@ function setupGallery(gallery) {
     goToSlide(getCurrentSlide() + direction);
   });
 
-  highlightCurrentDot();
+  updateDots();
 }
 
 document.querySelectorAll('.project-gallery').forEach(setupGallery);
